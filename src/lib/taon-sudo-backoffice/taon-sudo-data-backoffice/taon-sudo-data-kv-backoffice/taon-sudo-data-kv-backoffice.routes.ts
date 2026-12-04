@@ -7,7 +7,9 @@ export const TaonSudoDataKvBackofficeRoutes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./taon-sudo-data-kv-backoffice.component').then(m => m.TaonSudoDataKvBackofficeComponent),
+      import('./taon-sudo-data-kv-backoffice.component').then(
+        m => m.TaonSudoDataKvBackofficeComponent,
+      ),
 
     children: [
       // adminLazyRoute({

@@ -11,7 +11,6 @@ export class TaonTaonSudoConfig extends TaonBaseClass {
   className: 'TaonSudoProvider',
 })
 export class TaonSudoProvider extends TaonBaseProvider {
-
   config = new TaonTaonSudoConfig();
 
   clone() {

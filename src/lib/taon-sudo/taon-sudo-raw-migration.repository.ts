@@ -406,8 +406,6 @@ function isIntegerSqlType(type: string | undefined): boolean {
   //#endregion
 }
 
-
-
 function columnValueStrategyError(
   mapping: TaonSudoRawMigrationColumnValueMapping,
   destination: TaonSudoRawMigrationColumn,

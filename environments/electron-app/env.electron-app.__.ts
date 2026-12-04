@@ -5,6 +5,6 @@ const env: Partial<EnvOptions> = {
   ...baseEnv,
   build: {
     ssr: false,
-  }
+  },
 };
 export default env;

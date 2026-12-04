@@ -22,7 +22,6 @@ import {
 } from '../../../taon-sudo/taon-sudo.api.service';
 import { TaonSudoConfirmDialogComponent } from '../../taon-sudo-confirm-dialog.component';
 
-
 import {
   TaonEditAddRowComponent,
   TaonEditAddRowDialogData,
@@ -292,7 +291,8 @@ export class TaonSudoDataSqlBackofficeComponent {
         details: [
           ...this.sensitiveDetails(entity),
           ...entity.primaryColumns.map(
-            column => `${column} = ${String(row[this.propertyFor(entity, column)])}`,
+            column =>
+              `${column} = ${String(row[this.propertyFor(entity, column)])}`,
           ),
         ],
         confirmLabel: this.t.gettext('Delete'),
@@ -350,10 +350,13 @@ export class TaonSudoDataSqlBackofficeComponent {
     try {
       const deleted = await this.api.clearSqlTable(contextName, entity.name);
       this.status.set(
-        this.t.gettext('Table [[ table ]] cleared ([[ deleted ]] rows deleted).', {
-          table: entity.tableName,
-          deleted,
-        }),
+        this.t.gettext(
+          'Table [[ table ]] cleared ([[ deleted ]] rows deleted).',
+          {
+            table: entity.tableName,
+            deleted,
+          },
+        ),
       );
       this.page.set(0);
       await this.loadRows();
@@ -376,8 +379,8 @@ export class TaonSudoDataSqlBackofficeComponent {
 
   private propertyFor(entity: TaonSudoSqlEntity, columnName: string): string {
     return (
-      entity.columns.find(column => column.name === columnName)
-        ?.propertyName || columnName
+      entity.columns.find(column => column.name === columnName)?.propertyName ||
+      columnName
     );
   }
 
@@ -421,7 +424,9 @@ export class TaonSudoDataSqlBackofficeComponent {
     const body = (error as { body?: { json?: { message?: string } } })?.body;
     const details = body?.json?.message;
     this.error.set(
-      details ? `${this.t.gettext(message)} ${details}` : this.t.gettext(message),
+      details
+        ? `${this.t.gettext(message)} ${details}`
+        : this.t.gettext(message),
     );
   }
 }

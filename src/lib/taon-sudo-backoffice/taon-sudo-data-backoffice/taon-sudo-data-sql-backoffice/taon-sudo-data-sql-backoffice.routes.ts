@@ -7,7 +7,9 @@ export const TaonSudoDataSqlBackofficeRoutes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./taon-sudo-data-sql-backoffice.component').then(m => m.TaonSudoDataSqlBackofficeComponent),
+      import('./taon-sudo-data-sql-backoffice.component').then(
+        m => m.TaonSudoDataSqlBackofficeComponent,
+      ),
 
     children: [
       // adminLazyRoute({

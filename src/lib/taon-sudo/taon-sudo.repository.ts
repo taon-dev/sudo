@@ -309,7 +309,9 @@ export class TaonSudoRepository extends TaonBaseCustomRepository {
       const table = await this.requireRawTable(queryRunner, tableName);
       const escapedTable = this.escapeTableName(queryRunner, table.name);
       const count = this.readCount(
-        await queryRunner.query(`SELECT COUNT(*) AS count FROM ${escapedTable}`),
+        await queryRunner.query(
+          `SELECT COUNT(*) AS count FROM ${escapedTable}`,
+        ),
       );
       await queryRunner.query(`DELETE FROM ${escapedTable}`);
       return count;

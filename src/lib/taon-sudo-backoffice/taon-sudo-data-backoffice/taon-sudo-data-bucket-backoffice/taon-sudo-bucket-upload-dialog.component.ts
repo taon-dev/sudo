@@ -1,4 +1,5 @@
 //#region imports
+import { CdkDrag } from '@angular/cdk/drag-drop';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,7 +8,6 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { CdkDrag } from '@angular/cdk/drag-drop';
 import { MatButtonModule } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
@@ -145,8 +145,7 @@ export class TaonSudoBucketUploadDialogComponent implements OnDestroy {
             : this.targetKey().trim(),
           replace: this.isReplace,
           signal: abortController.signal,
-          onProgress: percentage =>
-            this.progress.set(Math.round(percentage)),
+          onProgress: percentage => this.progress.set(Math.round(percentage)),
           onUploaded: () => {
             this.progress.set(100);
             this.phase.set('saving');

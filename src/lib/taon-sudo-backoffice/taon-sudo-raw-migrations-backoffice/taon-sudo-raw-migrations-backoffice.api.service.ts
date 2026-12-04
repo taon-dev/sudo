@@ -2,6 +2,7 @@
 import { Injectable } from '@angular/core';
 import { TaonBaseAngularService } from 'taon/src';
 
+import { TaonSudoRawMigrationController } from '../../taon-sudo/taon-sudo-raw-migration.controller';
 import {
   TaonSudoRawMigrationCompatibilityReport,
   TaonSudoRawMigrationJob,
@@ -9,7 +10,6 @@ import {
   TaonSudoRawMigrationRestorePlan,
   TaonSudoRawMigrationSummary,
 } from '../../taon-sudo/taon-sudo-raw-migration.models';
-import { TaonSudoRawMigrationController } from '../../taon-sudo/taon-sudo-raw-migration.controller';
 import { TaonSudoUploadStorageController } from '../../taon-sudo/taon-sudo-upload-storage.controller';
 //#endregion
 

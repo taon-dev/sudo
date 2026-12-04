@@ -6,6 +6,6 @@ const env: Partial<EnvOptions> = {
   release: {
     ...baseEnv.release,
   },
-  build: {}
+  build: {},
 };
 export default env;

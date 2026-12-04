@@ -1,9 +1,7 @@
 {
   "json.schemas": [
     {
-      "fileMatch": [
-        "/taon.jsonc"
-      ],
+      "fileMatch": ["/taon.jsonc"],
       "url": "./taon-config.schema.json"
     }
   ],
@@ -60,10 +58,7 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.formatOnSave": false
   },
-  "editor.rulers": [
-    80,
-    120
-  ],
+  "editor.rulers": [80, 120],
   "eslint.migration.2_x": "off",
   "eslint.enable": true,
   "prettier.enable": true,
@@ -80,9 +75,7 @@
   },
   "search.followSymlinks": false,
   "search.useIgnoreFiles": false,
-  "search.include": [
-    "**/src/**"
-  ],
+  "search.include": ["**/src/**"],
   "search.exclude": {
     "bin": true,
     "local_release": true,

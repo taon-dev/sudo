@@ -10,8 +10,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MtxGridColumn } from '@ng-matero/extensions/grid';
-import { TaonDatatableComponent } from '@taon-dev/ui/src';
 import { Translation } from '@taon-dev/i18n/src';
+import { TaonDatatableComponent } from '@taon-dev/ui/src';
 import { Taon } from 'taon/src';
 
 import { TaonSudoApiService } from '../../../taon-sudo/taon-sudo.api.service';
@@ -40,9 +40,13 @@ interface KvRow {
 })
 export class TaonSudoDataKvBackofficeComponent {
   readonly t = t.for(this);
+
   readonly contexts = signal<string[]>([]);
+
   readonly repositories = signal<string[]>([]);
+
   readonly rows = signal<KvRow[]>([]);
+
   readonly columns: MtxGridColumn[] = [
     { header: this.t.gettext('Key'), field: 'key', sortable: true },
     { header: this.t.gettext('Value'), field: 'displayValue' },
@@ -66,17 +70,27 @@ export class TaonSudoDataKvBackofficeComponent {
       ],
     },
   ];
+
   readonly selectedContext = signal('');
+
   readonly selectedRepository = signal('');
+
   readonly keyInput = signal('');
+
   readonly valueInput = signal('');
+
   readonly editorOpen = signal(false);
+
   readonly editing = signal(false);
+
   readonly loading = signal(false);
+
   readonly error = signal('');
+
   readonly status = signal('');
 
   private readonly api = inject(TaonSudoApiService);
+
   private readonly dialog = inject(MatDialog);
 
   constructor() {
@@ -346,9 +360,12 @@ export class TaonSudoDataKvBackofficeComponent {
       );
       if (failures.length) {
         this.error.set(
-          this.t.gettext('Some KV databases were not fully cleared: [[ list ]]', {
-            list: failures.join('; '),
-          }),
+          this.t.gettext(
+            'Some KV databases were not fully cleared: [[ list ]]',
+            {
+              list: failures.join('; '),
+            },
+          ),
         );
       }
     } finally {

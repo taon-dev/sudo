@@ -2,7 +2,6 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
 import {
   TaonAdminLayoutComponent,
   TaonBackofficeNotificationsComponent,

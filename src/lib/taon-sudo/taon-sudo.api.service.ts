@@ -29,8 +29,7 @@ export interface TaonSudoSqlEntity {
 
 @Injectable()
 export class TaonSudoApiService extends TaonBaseAngularService {
-  private readonly taonSudoController =
-    this.inject(TaonSudoController);
+  private readonly taonSudoController = this.inject(TaonSudoController);
 
   private readonly uploadController = this.inject(
     TaonSudoUploadStorageController,

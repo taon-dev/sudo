@@ -38,11 +38,11 @@ import {
   TaonSudoRawMigrationSummary,
 } from '../../taon-sudo/taon-sudo-raw-migration.models';
 
-import { TaonSudoRawMigrationsBackofficeApiService } from './taon-sudo-raw-migrations-backoffice.api.service';
 import {
   TaonSudoRawMigrationRestoreEditorComponent,
   TaonSudoRawMigrationRestoreEditorData,
 } from './taon-sudo-raw-migration-restore-editor.component';
+import { TaonSudoRawMigrationsBackofficeApiService } from './taon-sudo-raw-migrations-backoffice.api.service';
 //#endregion
 
 const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
@@ -62,9 +62,13 @@ interface RawMigrationRestoreSuccessDialogData {
 @Component({
   selector: 'taon-sudo-raw-migration-restore-success',
   template: `
-    <h2 mat-dialog-title>{{ t.gettext('Raw Migration Restored Successfully') }}</h2>
+    <h2 mat-dialog-title>
+      {{ t.gettext('Raw Migration Restored Successfully') }}
+    </h2>
     <mat-dialog-content>
-      <p>{{ t.gettext('The raw migration has been restored successfully.') }}</p>
+      <p>
+        {{ t.gettext('The raw migration has been restored successfully.') }}
+      </p>
       <p>
         {{
           t.gettext(
@@ -74,9 +78,7 @@ interface RawMigrationRestoreSuccessDialogData {
       </p>
       <p>
         {{
-          t.gettext(
-            'For security and consistency, you need to sign in again.'
-          )
+          t.gettext('For security and consistency, you need to sign in again.')
         }}
       </p>
       @if (error()) {
@@ -128,13 +130,13 @@ class RawMigrationRestoreSuccessDialogComponent {
 
   readonly error = signal('');
 
-  private readonly data = inject<RawMigrationRestoreSuccessDialogData>(
-    MAT_DIALOG_DATA,
-  );
+  private readonly data =
+    inject<RawMigrationRestoreSuccessDialogData>(MAT_DIALOG_DATA);
 
-  private readonly dialogRef = inject<
-    MatDialogRef<RawMigrationRestoreSuccessDialogComponent, boolean>
-  >(MatDialogRef);
+  private readonly dialogRef =
+    inject<MatDialogRef<RawMigrationRestoreSuccessDialogComponent, boolean>>(
+      MatDialogRef,
+    );
 
   async logout(): Promise<void> {
     this.busy.set(true);
@@ -616,7 +618,10 @@ export class TaonSudoRawMigrationsBackofficeComponent
           'The restore succeeded, but its acknowledgement could not be saved in browser storage. Keep this page open until you log out.',
         ),
       );
-      console.error('Could not persist raw migration restore acknowledgement.', error);
+      console.error(
+        'Could not persist raw migration restore acknowledgement.',
+        error,
+      );
     }
     this.openRestoreSuccessDialog();
   }
@@ -636,8 +641,8 @@ export class TaonSudoRawMigrationsBackofficeComponent
       if (
         !parsed ||
         typeof parsed !== 'object' ||
-        (parsed as Partial<PendingRawMigrationRestoreAcknowledgement>).version !==
-          1 ||
+        (parsed as Partial<PendingRawMigrationRestoreAcknowledgement>)
+          .version !== 1 ||
         (parsed as Partial<PendingRawMigrationRestoreAcknowledgement>).type !==
           'raw-migration-restore-success' ||
         typeof (parsed as Partial<PendingRawMigrationRestoreAcknowledgement>)
@@ -657,7 +662,9 @@ export class TaonSudoRawMigrationsBackofficeComponent
       this.errorMessage.set(
         error instanceof Error
           ? error.message
-          : this.t.gettext('Could not read the pending restore acknowledgement.'),
+          : this.t.gettext(
+              'Could not read the pending restore acknowledgement.',
+            ),
       );
       this.pendingAcknowledgement = {
         version: 1,
@@ -709,8 +716,7 @@ export class TaonSudoRawMigrationsBackofficeComponent
         this.sessionState.currentState$.pipe(
           filter(
             state =>
-              state.currentState !==
-              TaonSessionState.LOADING_INITIAL_AUTH_INFO,
+              state.currentState !== TaonSessionState.LOADING_INITIAL_AUTH_INFO,
           ),
           take(1),
           timeout({ first: 15000 }),

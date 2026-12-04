@@ -38,16 +38,13 @@ export class TaonSudoUploadStorageController extends TaonBaseStorageController<
   TaonSudoUploadStorageController
 > {
   //#region fields & getters
-  private readonly taonSessionRepository = this.inject(
-    TaonSessionRepository,
-  );
+  private readonly taonSessionRepository = this.inject(TaonSessionRepository);
 
   private readonly taonAuthContextRepository = this.inject(
     TaonAuthContextRepository,
   );
 
-  private readonly taonSessionProvider =
-    this.inject(TaonSessionProvider);
+  private readonly taonSessionProvider = this.inject(TaonSessionProvider);
   //#endregion
 
   //#region methods / before each request

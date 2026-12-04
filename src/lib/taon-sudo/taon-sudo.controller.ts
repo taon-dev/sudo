@@ -48,19 +48,15 @@ export class TaonSudoController extends TaonBaseController<
   TaonSudoController
 > {
   //#region fields & getters
-  protected readonly taonSudoRepository =
-    this.inject(TaonSudoRepository);
+  protected readonly taonSudoRepository = this.inject(TaonSudoRepository);
 
   protected readonly taonAuthContextRepository = this.inject(
     TaonAuthContextRepository,
   );
 
-  protected readonly taonSessionRepository = this.inject(
-    TaonSessionRepository,
-  );
+  protected readonly taonSessionRepository = this.inject(TaonSessionRepository);
 
-  protected readonly taonSessionProvider =
-    this.inject(TaonSessionProvider);
+  protected readonly taonSessionProvider = this.inject(TaonSessionProvider);
 
   protected readonly uploadStorageController = this.inject(
     TaonSudoUploadStorageController,

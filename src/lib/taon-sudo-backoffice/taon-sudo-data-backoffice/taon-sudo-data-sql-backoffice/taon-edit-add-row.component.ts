@@ -1,6 +1,6 @@
+import { CdkDrag } from '@angular/cdk/drag-drop';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormControl, FormRecord, ReactiveFormsModule } from '@angular/forms';
-import { CdkDrag } from '@angular/cdk/drag-drop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import {
@@ -12,6 +12,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Translation } from '@taon-dev/i18n/src';
 import { Taon } from 'taon/src';
+
 import { TaonSudoSqlColumn } from '../../../taon-sudo/taon-sudo.api.service';
 
 const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
@@ -38,7 +39,9 @@ export interface TaonEditAddRowDialogData {
 })
 export class TaonEditAddRowComponent {
   readonly t = t.for(this);
+
   readonly data = inject<TaonEditAddRowDialogData>(MAT_DIALOG_DATA);
+
   readonly form = new FormRecord<FormControl<unknown>>({});
 
   private readonly ref = inject(

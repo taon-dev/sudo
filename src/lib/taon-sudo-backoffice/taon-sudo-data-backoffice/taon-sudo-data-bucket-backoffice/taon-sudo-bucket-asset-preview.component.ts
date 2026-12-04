@@ -260,7 +260,9 @@ export class TaonSudoBucketAssetPreviewComponent implements OnInit {
           index += 4;
           continue;
         }
-        const match = /^\\([a-z]+)(-?\d+)? ?/i.exec(rtf.slice(index, index + 40));
+        const match = /^\\([a-z]+)(-?\d+)? ?/i.exec(
+          rtf.slice(index, index + 40),
+        );
         if (!match) {
           index += 2;
           continue;

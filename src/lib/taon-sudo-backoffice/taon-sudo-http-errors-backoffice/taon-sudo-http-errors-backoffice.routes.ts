@@ -7,7 +7,9 @@ export const TaonSudoHttpErrorsBackofficeRoutes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./taon-sudo-http-errors-backoffice.component').then(m => m.TaonSudoHttpErrorsBackofficeComponent),
+      import('./taon-sudo-http-errors-backoffice.component').then(
+        m => m.TaonSudoHttpErrorsBackofficeComponent,
+      ),
 
     children: [
       // adminLazyRoute({

@@ -7,7 +7,9 @@ export const TaonSudoRawMigrationsBackofficeRoutes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./taon-sudo-raw-migrations-backoffice.component').then(m => m.TaonSudoRawMigrationsBackofficeComponent),
+      import('./taon-sudo-raw-migrations-backoffice.component').then(
+        m => m.TaonSudoRawMigrationsBackofficeComponent,
+      ),
 
     children: [
       // adminLazyRoute({

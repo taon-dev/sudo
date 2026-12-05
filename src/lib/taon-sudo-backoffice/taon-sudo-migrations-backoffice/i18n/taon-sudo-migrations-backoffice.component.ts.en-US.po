@@ -1,0 +1,65 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:147
+msgid "Timestamp"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:148
+msgid "Name"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:149
+msgid "Context"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:150
+msgid "Status"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:197
+msgid "Run pending migrations?"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:198
+msgid "Only migrations that have not been applied will run."
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:202
+msgid "Confirm and run"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:214
+msgid "Revert and re-run all migrations?"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:215
+msgid "This destructive operation will revert every applied migration and apply it again."
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:221
+msgid "Revert and re-run"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:235
+msgid "Run migration?"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:238
+msgid "Run migration"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:256
+msgid "Revert migrations?"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:257
+msgid "Migrations newer than the selected timestamp will be reverted. The selected migration remains applied."
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.ts:261
+msgid "Revert"
+msgstr ""

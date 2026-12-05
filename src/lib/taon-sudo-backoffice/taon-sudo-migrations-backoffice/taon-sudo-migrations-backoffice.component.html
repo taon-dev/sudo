@@ -1,4 +1,139 @@
-<router-outlet></router-outlet>
-<p>
-  {{ t.gettext('taon-sudo-migrations-backoffice works!') }}
-</p>
+<main class="migration-backoffice">
+  <header>
+    <h1>{{ t.gettext('Database migrations') }}</h1>
+    <p>
+      {{
+        t.gettext('Inspect, execute and revert registered database migrations.')
+      }}
+    </p>
+  </header>
+
+  <section class="toolbar">
+    <label>
+      {{ t.gettext('Context') }}
+      <select
+        [value]="contextName()"
+        [disabled]="busy()"
+        (change)="selectContext($event)">
+        @for (context of contexts(); track context) {
+          <option [value]="context">{{ context }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="actions">
+      <button
+        mat-stroked-button
+        type="button"
+        [disabled]="busy()"
+        (click)="runPending()">
+        {{ t.gettext('Run pending migrations') }}
+      </button>
+      <button
+        mat-flat-button
+        color="warn"
+        type="button"
+        [disabled]="busy()"
+        (click)="runAll()">
+        {{ t.gettext('Run all migrations') }}
+      </button>
+      <button
+        mat-icon-button
+        type="button"
+        [disabled]="busy()"
+        (click)="refresh()"
+        [attr.aria-label]="t.gettext('Refresh')">
+        {{ t.gettext('↻') }}
+      </button>
+    </div>
+  </section>
+
+  @if (errorMessage()) {
+    <p
+      class="error"
+      role="alert">
+      {{ errorMessage() }}
+    </p>
+  }
+
+  <taon-datatable
+    [data]="migrations()"
+    [columns]="columns"
+    [expansionTemplate]="migrationExpansion"
+    [hideAddButton]="true"
+    tableId="sudo-migrations">
+  </taon-datatable>
+
+  <ng-template
+    #migrationExpansion
+    let-row>
+    <section class="migration-details">
+      <dl>
+        <div>
+          <dt>{{ t.gettext('Full name') }}</dt>
+          <dd>{{ row.name }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('Timestamp') }}</dt>
+          <dd>{{ row.timestamp }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('Context') }}</dt>
+          <dd>{{ row.context }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('Applied date') }}</dt>
+          <dd>{{ row.applied_at || '—' }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('Status') }}</dt>
+          <dd>{{ row.status }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('UP SQL') }}</dt>
+          <dd>
+            {{ row.up_sql ? t.gettext('Available') : t.gettext('Unavailable') }}
+          </dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('DOWN SQL') }}</dt>
+          <dd>
+            {{
+              row.down_sql ? t.gettext('Available') : t.gettext('Unavailable')
+            }}
+          </dd>
+        </div>
+      </dl>
+      <div class="details-actions">
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="!row.up_sql"
+          (click)="previewSql(row, 'UP')">
+          {{ t.gettext('Preview UP SQL') }}
+        </button>
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="!row.down_sql"
+          (click)="previewSql(row, 'DOWN')">
+          {{ t.gettext('Preview DOWN SQL') }}
+        </button>
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="row.status !== 'pending' || busy()"
+          (click)="runMigration(row)">
+          {{ t.gettext('Run migration UP') }}
+        </button>
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="row.status !== 'completed' || busy()"
+          (click)="revertTo(row)">
+          {{ t.gettext('Revert to this timestamp') }}
+        </button>
+      </div>
+    </section>
+  </ng-template>
+</main>

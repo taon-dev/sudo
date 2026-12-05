@@ -974,6 +974,8 @@ function decodeRawValue(value: unknown): unknown {
 interface SnapshotOptions {
   onProgress: (update: TaonSudoRawMigrationJobUpdate) => void;
   isCancelled: () => boolean;
+  includedTables?: string[];
+  includedBuckets?: string[];
 }
 
 interface RestoreOptions {
@@ -1337,11 +1339,19 @@ export class TaonSudoRawMigrationRepository extends TaonBaseCustomRepository {
     };
 
     try {
-      const entityMetadatas = context.connection!.entityMetadatas.filter(item =>
-        TaonSudoUtils.isRawMigrationSqlEntityIncluded(
-          item.name,
-          item.tableName,
-        ),
+      const includedTables = options.includedTables
+        ? new Set(options.includedTables)
+        : null;
+      const includedBuckets = options.includedBuckets
+        ? new Set(options.includedBuckets)
+        : null;
+      const entityMetadatas = context.connection!.entityMetadatas.filter(
+        item =>
+          TaonSudoUtils.isRawMigrationSqlEntityIncluded(
+            item.name,
+            item.tableName,
+          ) &&
+          (!includedTables || includedTables.has(item.tableName)),
       );
       const entityTables = new Set<string>();
       for (const metadata of entityMetadatas) {
@@ -1352,7 +1362,9 @@ export class TaonSudoRawMigrationRepository extends TaonBaseCustomRepository {
         }
         entityTables.add(metadata.tableName);
       }
-      const controllers = this.getIncludedBucketControllers(context);
+      const controllers = this.getIncludedBucketControllers(context).filter(
+        item => !includedBuckets || includedBuckets.has(item.name),
+      );
       const listedControllers: {
         name: string;
         controller: TaonBaseStorageController;
@@ -1570,6 +1582,10 @@ export class TaonSudoRawMigrationRepository extends TaonBaseCustomRepository {
         bucketControllers,
         totalBytes,
         totalFiles,
+        includedResources: {
+          tables: sqlEntities.map(entity => entity.tableName),
+          buckets: bucketControllers.map(bucket => bucket.name),
+        },
       };
       await this.writeObject(
         context,

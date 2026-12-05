@@ -27,6 +27,11 @@ import {
   PUT,
   DELETE,
   TAON_MIGRATION_META_TABLE_NAME,
+  RemoteMigration,
+  TaonAppState,
+  TaonAppStateModel,
+  TaonAppStateOperationProgress,
+  TaonAppStateOperationType,
 } from 'taon/src';
 import type { EntityMetadata, Repository } from 'taon-typeorm/src';
 import { UtilsOs } from 'tnp-core/src';
@@ -129,6 +134,247 @@ export class TaonSudoController extends TaonBaseController<
       });
     }
     return context!;
+  }
+  //#endregion
+
+  //#region methods / application state
+  @GET()
+  getSudoAppState(
+    @Query('contextName') contextName: string,
+  ): Taon.Response<TaonAppStateModel> {
+    //#region @backendFunc
+    return async () => this.getContext(contextName).dbAppState.getState(true);
+    //#endregion
+  }
+
+  @POST()
+  setSudoManualAppState(
+    @Query('contextName') contextName: string,
+    @Body('state') state: 'running' | 'maintenance',
+  ): Taon.Response<TaonAppStateModel> {
+    //#region @backendFunc
+    return async () => {
+      const appState = this.getContext(contextName).dbAppState;
+      const current = await appState.getState(true);
+      if (current.operationId)
+        Taon.error({
+          status: getStatusCode(HttpStatusEnum.CONFLICT),
+          message:
+            'Cannot manually change state while an operation owns the application.',
+        });
+      return appState.setState(state);
+    };
+    //#endregion
+  }
+
+  @GET()
+  getSudoMigrations(
+    @Query('contextName') contextName: string,
+  ): Taon.Response<RemoteMigration[]> {
+    //#region @backendFunc
+    return async () => {
+      const context = this.getContext(contextName);
+      if (!context.connection) {
+        return [];
+      }
+      const runner = context.connection.createQueryRunner();
+      await runner.connect();
+      try {
+        const hasTable = await runner.hasTable(TAON_MIGRATION_META_TABLE_NAME);
+        if (!hasTable) return [];
+        return await runner.query(
+          `SELECT id, name, context, applied_at, status, up_sql, down_sql
+           FROM ${TAON_MIGRATION_META_TABLE_NAME}
+           WHERE context = $1
+           ORDER BY id ASC`,
+          [contextName],
+        );
+      } finally {
+        await runner.release();
+      }
+    };
+    //#endregion
+  }
+
+  @POST()
+  runSudoPendingMigrations(
+    @Query('contextName') contextName: string,
+  ): Taon.Response<TaonAppStateModel> {
+    //#region @backendFunc
+    return async () => {
+      const context = this.getContext(contextName);
+      const appState = context.dbAppState;
+      const operationId = crypto.randomUUID();
+      await appState.prepareOperation({
+        operationId,
+        type: 'run-pending-migrations',
+        direction: 'up',
+        source: 'sudo',
+        title: 'Run pending migrations',
+        message: 'Pending database migrations are being prepared.',
+        currentStepName: 'Preparing migration operation',
+        totalSteps: null,
+      });
+      await appState.acquireOperationLock(operationId, 10000);
+      await appState.waitForDraining(operationId);
+      await appState.setState('migration', {
+        operationId,
+        expectedVersion: (await appState.getState(true)).version,
+      });
+
+      try {
+        if (UtilsOs.isRunningInCloudflareWorker()) {
+          await context.dbMigrations.runPendingCloudflareSqlMigrations();
+        } else {
+          await context.dbMigrations.runAllNotCompletedMigrations();
+        }
+        return await appState.completeOperation(operationId);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        await appState.failOperation(operationId, message);
+        throw error;
+      }
+    };
+    //#endregion
+  }
+
+  @POST()
+  runSudoAllMigrations(
+    @Query('contextName') contextName: string,
+  ): Taon.Response<TaonAppStateModel> {
+    //#region @backendFunc
+    return async () => {
+      const context = this.getContext(contextName);
+      const appState = context.dbAppState;
+      const operationId = crypto.randomUUID();
+      await appState.prepareOperation({
+        operationId,
+        type: 'run-all-migrations',
+        direction: 'up',
+        source: 'sudo',
+        title: 'Revert and re-run all migrations',
+        message: 'All migrations will be reverted and applied again.',
+        currentStepName: 'Preparing destructive migration operation',
+        totalSteps: null,
+      });
+      await appState.acquireOperationLock(operationId, 10000);
+      await appState.waitForDraining(operationId);
+      await appState.setState('migration', {
+        operationId,
+        expectedVersion: (await appState.getState(true)).version,
+      });
+      try {
+        if (UtilsOs.isRunningInCloudflareWorker()) {
+          await context.dbMigrations.runAllCloudflareSqlMigrations();
+        } else {
+          await context.dbMigrations.revertMigrationNodeJS({ all: true });
+          await context.dbMigrations.runAllNotCompletedMigrations();
+        }
+        return await appState.completeOperation(operationId);
+      } catch (error) {
+        await appState.failOperation(
+          operationId,
+          error instanceof Error ? error.message : String(error),
+        );
+        throw error;
+      }
+    };
+    //#endregion
+  }
+  //#endregion
+
+  //#region methods / run or revert individual migration
+  @POST()
+  runSudoMigration(
+    @Query('contextName') contextName: string,
+    @Body('name') name: string,
+  ): Taon.Response<TaonAppStateModel> {
+    //#region @backendFunc
+    return async () => {
+      const context = this.getContext(contextName);
+      const appState = context.dbAppState;
+      const operationId = crypto.randomUUID();
+      await appState.prepareOperation({
+        operationId,
+        type: 'run-single-migration',
+        direction: 'up',
+        source: 'sudo',
+        title: 'Run migration',
+        message: 'One database migration is being applied.',
+        currentStepName: name,
+        totalSteps: 1,
+      });
+      await appState.acquireOperationLock(operationId, 10000);
+      await appState.waitForDraining(operationId);
+      await appState.setState('migration', {
+        operationId,
+        expectedVersion: (await appState.getState(true)).version,
+      });
+      try {
+        if (UtilsOs.isRunningInCloudflareWorker()) {
+          await context.dbMigrations.runCloudflareSqlMigrationByName(name);
+        } else {
+          await context.dbMigrations.runSingleMigrationNodeJS(name);
+        }
+        await appState.updateOperationProgress(operationId, {
+          completedSteps: 1,
+          currentStepName: name,
+        });
+        return await appState.completeOperation(operationId);
+      } catch (error) {
+        await appState.failOperation(
+          operationId,
+          error instanceof Error ? error.message : String(error),
+        );
+        throw error;
+      }
+    };
+    //#endregion
+  }
+
+  @POST()
+  revertSudoMigrations(
+    @Query('contextName') contextName: string,
+    @Body('timestamp') timestamp: number,
+  ): Taon.Response<TaonAppStateModel> {
+    //#region @backendFunc
+    return async () => {
+      const context = this.getContext(contextName);
+      const appState = context.dbAppState;
+      const operationId = crypto.randomUUID();
+      await appState.prepareOperation({
+        operationId,
+        type: 'revert-migrations',
+        direction: 'down',
+        source: 'sudo',
+        title: 'Revert migrations',
+        message:
+          'Migrations newer than the selected timestamp will be reverted.',
+        currentStepName: 'Preparing migration rollback',
+        totalSteps: null,
+      });
+      await appState.acquireOperationLock(operationId, 10000);
+      await appState.waitForDraining(operationId);
+      await appState.setState('rollback', {
+        operationId,
+        expectedVersion: (await appState.getState(true)).version,
+      });
+      try {
+        if (UtilsOs.isRunningInCloudflareWorker()) {
+          await context.dbMigrations.revertCloudflareSqlMigrations(timestamp);
+        } else {
+          await context.dbMigrations.revertMigrationNodeJS({ timestamp });
+        }
+        return await appState.completeOperation(operationId);
+      } catch (error) {
+        await appState.failOperation(
+          operationId,
+          error instanceof Error ? error.message : String(error),
+        );
+        throw error;
+      }
+    };
+    //#endregion
   }
   //#endregion
 

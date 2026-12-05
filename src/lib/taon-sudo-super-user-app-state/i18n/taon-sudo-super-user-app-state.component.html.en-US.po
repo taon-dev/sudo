@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Language: en-US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-sudo-super-user-app-state/taon-sudo-super-user-app-state.component.html:13
+msgid "Draining"
+msgstr ""
+
+#: src/lib/taon-sudo-super-user-app-state/taon-sudo-super-user-app-state.component.html:27
+msgid "Operation"
+msgstr ""
+
+#: src/lib/taon-sudo-super-user-app-state/taon-sudo-super-user-app-state.component.html:31
+msgid "Direction"
+msgstr ""
+
+#: src/lib/taon-sudo-super-user-app-state/taon-sudo-super-user-app-state.component.html:35
+msgid "Source"
+msgstr ""
+
+#: src/lib/taon-sudo-super-user-app-state/taon-sudo-super-user-app-state.component.html:39
+msgid "Progress"
+msgstr ""
+
+#: src/lib/taon-sudo-super-user-app-state/taon-sudo-super-user-app-state.component.html:45
+msgid "Current step"
+msgstr ""
+
+#: src/lib/taon-sudo-super-user-app-state/taon-sudo-super-user-app-state.component.html:69
+msgid "The operation failed."
+msgstr ""
+
+#: src/lib/taon-sudo-super-user-app-state/taon-sudo-super-user-app-state.component.html:73
+msgid "Loading application state…"
+msgstr ""

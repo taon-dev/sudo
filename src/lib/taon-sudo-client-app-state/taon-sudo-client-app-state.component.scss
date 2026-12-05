@@ -1,3 +1,46 @@
 :host {
   display: block;
 }
+.maintenance-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  padding: 24px;
+}
+.maintenance-screen section {
+  width: min(620px, calc(100vw - 48px));
+  text-align: center;
+  padding: 48px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 8%);
+}
+.brand-mark {
+  color: #4f46e5;
+  font-size: 46px;
+  line-height: 1;
+}
+.maintenance-screen h1 {
+  margin: 28px 0 12px;
+}
+.maintenance-screen p {
+  color: var(--mat-sys-on-surface-variant);
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px 0 8px;
+}
+.step,
+.lost {
+  margin-top: 16px;
+}
+.maintenance-screen small {
+  display: block;
+  margin-top: 44px;
+  color: var(--mat-sys-on-surface-variant);
+}

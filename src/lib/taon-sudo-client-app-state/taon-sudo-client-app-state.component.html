@@ -1,4 +1,55 @@
+@if (state(); as publicState) {
+  @if (!publicState.available) {
+    <main
+      class="maintenance-screen"
+      role="status"
+      aria-live="polite">
+      <section>
+        <div class="brand-mark">↻</div>
+        <h1>{{ t.gettext('We are updating the application') }}</h1>
+        <p>
+          {{
+            publicState.message ||
+              t.gettext(
+                'A new version is being prepared. The application will be available again shortly.'
+              )
+          }}
+        </p>
+        @if (publicState.progressPercentage !== null) {
+          <div class="progress-label">
+            <span>{{ t.gettext('Update progress') }}</span>
+            <strong>{{ publicState.progressPercentage }}%</strong>
+          </div>
+          <mat-progress-bar
+            mode="determinate"
+            [value]="publicState.progressPercentage"></mat-progress-bar>
+        } @else {
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        }
+        @if (publicState.estimatedResumeAt) {
+          <p>
+            {{ t.gettext('Estimated resume') }}:
+            {{ publicState.estimatedResumeAt }}
+          </p>
+        }
+        @if (publicState.publicStepName) {
+          <p class="step">{{ publicState.publicStepName }}</p>
+        }
+        @if (connectionLost()) {
+          <p class="lost">{{ t.gettext('Connection lost. Retrying…') }}</p>
+        }
+        <small>{{ t.gettext('Powered by Taon') }}</small>
+      </section>
+    </main>
+  }
+} @else if (connectionLost()) {
+  <main
+    class="maintenance-screen"
+    role="status">
+    <section>
+      <h1>{{ t.gettext('Checking application availability') }}</h1>
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    </section>
+  </main>
+}
 <router-outlet></router-outlet>
-<p>
-  {{ t.gettext('taon-sudo-client-app-state works!') }}
-</p>

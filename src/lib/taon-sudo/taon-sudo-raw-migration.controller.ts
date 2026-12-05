@@ -29,6 +29,7 @@ import {
   TaonSudoRawMigrationCompatibilityReport,
   TaonSudoRawMigrationJob,
   TaonSudoRawMigrationJobUpdate,
+  TaonSudoRawMigrationCreateOptions,
   TaonSudoRawMigrationPlanValidation,
   TaonSudoRawMigrationRestorePlan,
   TaonSudoRawMigrationSummary,
@@ -168,6 +169,7 @@ export class TaonSudoRawMigrationController extends TaonBaseController<
   createRawMigrationSnapshot(
     @Query('contextName') contextName: string,
     @Query('name') name: string,
+    @Body() options?: TaonSudoRawMigrationCreateOptions,
   ): Taon.Response<TaonSudoRawMigrationJob> {
     //#region @backendFunc
     return async () => {
@@ -177,6 +179,8 @@ export class TaonSudoRawMigrationController extends TaonBaseController<
         this.rawMigrationRepository.createSnapshot(context, name, {
           onProgress: update => this.updateJob(job, update),
           isCancelled: () => job.stopRequested,
+          includedTables: options?.includedTables,
+          includedBuckets: options?.includedBuckets,
         });
       await this.runJob(job, execute);
       return this.publicJob(job);

@@ -37,6 +37,18 @@ export const TaonSudoBackofficeRoutes: Routes = [
       }),
 
       adminLazyRoute({
+        path: 'migrations',
+        menuItem: 'Migrations',
+        icon: 'rotate_left',
+        color: 'red',
+        expandable: false,
+        loader: () =>
+          import('./taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.routes').then(
+            m => m.TaonSudoMigrationsBackofficeRoutes,
+          ),
+      }),
+
+      adminLazyRoute({
         path: 'http-errors',
         menuItem: 'HTTP Errors',
         icon: 'error',

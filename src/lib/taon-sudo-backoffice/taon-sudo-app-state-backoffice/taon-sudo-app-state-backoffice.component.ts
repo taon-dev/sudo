@@ -9,7 +9,7 @@ import { Taon } from 'taon/src';
 const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
 
 @Component({
-  selector: 'app-taon-sudo-app-state-backoffice',
+  selector: 'taon-sudo-app-state-backoffice',
   templateUrl: './taon-sudo-app-state-backoffice.component.html',
   styleUrls: ['./taon-sudo-app-state-backoffice.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

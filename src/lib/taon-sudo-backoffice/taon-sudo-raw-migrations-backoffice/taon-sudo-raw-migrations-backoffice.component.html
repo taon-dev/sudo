@@ -317,9 +317,9 @@
         class="create-dialog"
         role="dialog"
         aria-modal="true"
-        [attr.aria-label]="t.gettext('Create snapshot')"
+        [attr.aria-label]="t.gettext('Raw Migration Partial Create Editor')"
         (submit)="createSnapshot($event)">
-        <h2>{{ t.gettext('Create snapshot') }}</h2>
+        <h2>{{ t.gettext('Raw Migration Partial Create Editor') }}</h2>
 
         <!-- #region dialog context -->
         <mat-form-field appearance="outline">
@@ -352,6 +352,49 @@
         </mat-form-field>
         <!-- #endregion -->
 
+        <section class="resource-selection">
+          <div class="resource-actions">
+            <strong>
+              {{ selectedTables().length + selectedBuckets().length }}
+              {{ t.gettext('resources selected') }}
+            </strong>
+            <button
+              type="button"
+              class="action-btn secondary"
+              (click)="selectAllResources()">
+              {{ t.gettext('Select all') }}
+            </button>
+            <button
+              type="button"
+              class="action-btn secondary"
+              (click)="deselectAllResources()">
+              {{ t.gettext('Deselect all') }}
+            </button>
+          </div>
+          <div class="resource-columns">
+            <fieldset>
+              <legend>{{ t.gettext('Database tables') }}</legend>
+              @for (tableName of availableTables(); track tableName) {
+                <mat-checkbox
+                  [checked]="selectedTables().includes(tableName)"
+                  (change)="toggleTable(tableName, $event.checked)">
+                  {{ tableName }}
+                </mat-checkbox>
+              }
+            </fieldset>
+            <fieldset>
+              <legend>{{ t.gettext('Storage buckets') }}</legend>
+              @for (bucketName of availableBuckets(); track bucketName) {
+                <mat-checkbox
+                  [checked]="selectedBuckets().includes(bucketName)"
+                  (change)="toggleBucket(bucketName, $event.checked)">
+                  {{ bucketName }}
+                </mat-checkbox>
+              }
+            </fieldset>
+          </div>
+        </section>
+
         <!-- #region dialog actions -->
         <div class="dialog-actions">
           <button
@@ -363,7 +406,10 @@
 
           <button
             type="submit"
-            class="action-btn primary">
+            class="action-btn primary"
+            [disabled]="
+              selectedTables().length + selectedBuckets().length === 0
+            ">
             {{ t.gettext('Create snapshot') }}
           </button>
         </div>

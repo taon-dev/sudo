@@ -1,3 +1,48 @@
 :host {
   display: block;
 }
+.super-state {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+.heading h2 {
+  margin: 0;
+}
+.heading p {
+  color: var(--mat-sys-on-surface-variant);
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  margin: 16px 0;
+}
+dl div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+}
+dt {
+  font-weight: 600;
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.logs {
+  max-height: 220px;
+  overflow: auto;
+  background: var(--mat-sys-surface-container);
+  border-radius: 8px;
+  padding: 12px 12px 12px 32px;
+}
+.failure {
+  color: var(--mat-sys-error);
+  font-weight: 600;
+}

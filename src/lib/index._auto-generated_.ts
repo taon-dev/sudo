@@ -6,6 +6,7 @@
 export * from './build-info._auto-generated_'; 
 export * from './my-organization-proj'; 
 export * from './start-cli'; 
+export * from './taon-sudo/taon-public-app-state.controller'; 
 export * from './taon-sudo/taon-sudo-raw-migration.controller'; 
 export * from './taon-sudo/taon-sudo-raw-migration.models'; 
 export * from './taon-sudo/taon-sudo-raw-migration.repository'; 

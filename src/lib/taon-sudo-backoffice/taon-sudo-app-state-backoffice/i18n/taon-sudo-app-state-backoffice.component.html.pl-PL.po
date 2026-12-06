@@ -5,5 +5,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:3
-msgid "taon-sudo-app-state-backoffice works!"
+msgid "Application state"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:8
+msgid "Context"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:20
+msgid "State"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:24
+msgid "Regular REST API"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:26
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:35
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:28
+msgid "Available"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:26
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:29
+msgid "Blocked"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:34
+msgid "SUDO recovery API"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:38
+msgid "Operation owner"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:39
+msgid "None"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:48
+msgid "Enter maintenance"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:55
+msgid "Resume application"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-app-state-backoffice/taon-sudo-app-state-backoffice.component.html:65
+msgid "Connection lost - showing stale application state."
 msgstr ""

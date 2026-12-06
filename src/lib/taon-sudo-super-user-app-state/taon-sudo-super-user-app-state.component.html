@@ -1,4 +1,76 @@
-<router-outlet></router-outlet>
-<p>
-  {{ t.gettext('taon-sudo-super-user-app-state works!') }}
-</p>
+<section
+  class="super-state"
+  aria-live="polite">
+  @if (state; as current) {
+    <div class="heading">
+      <div>
+        <h2>{{ current.state }}</h2>
+        @if (current.operationProgress; as operation) {
+          <p>{{ operation.title }}</p>
+        }
+      </div>
+      @if (current.drainingUntil) {
+        <span>{{ t.gettext('Draining') }}</span>
+      }
+    </div>
+
+    @if (current.operationProgress; as operation) {
+      @if (progress() !== null) {
+        <mat-progress-bar
+          mode="determinate"
+          [value]="progress()!"></mat-progress-bar>
+      } @else {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+      <dl>
+        <div>
+          <dt>{{ t.gettext('Operation') }}</dt>
+          <dd>{{ operation.type }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('Direction') }}</dt>
+          <dd>{{ operation.direction || '—' }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('Source') }}</dt>
+          <dd>{{ operation.source }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('Progress') }}</dt>
+          <dd>
+            {{ operation.completedSteps }} / {{ operation.totalSteps ?? '—' }}
+          </dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('Current step') }}</dt>
+          <dd>{{ operation.currentStepName || '—' }}</dd>
+        </div>
+      </dl>
+    }
+
+    @if (current.operationLog?.length) {
+      <ol class="logs">
+        @for (entry of current.operationLog; track entry.timestamp) {
+          <li>
+            <time>{{ entry.timestamp }}</time> {{ entry.step }} —
+            {{ entry.message }}
+          </li>
+        }
+      </ol>
+    }
+
+    @if (
+      current.state === 'migration-failed' ||
+      current.state === 'rollback-failed'
+    ) {
+      <p
+        class="failure"
+        role="alert">
+        {{ current.message || t.gettext('The operation failed.') }}
+      </p>
+    }
+  } @else {
+    <p>{{ t.gettext('Loading application state…') }}</p>
+  }
+  <router-outlet></router-outlet>
+</section>

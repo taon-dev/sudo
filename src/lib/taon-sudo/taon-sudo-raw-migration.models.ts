@@ -56,6 +56,15 @@ export interface TaonSudoRawMigrationManifest {
   bucketControllers: TaonSudoRawMigrationBucketController[];
   totalBytes: number;
   totalFiles: number;
+  includedResources?: {
+    tables: string[];
+    buckets: string[];
+  };
+}
+
+export interface TaonSudoRawMigrationCreateOptions {
+  includedTables?: string[];
+  includedBuckets?: string[];
 }
 
 export interface TaonSudoRawMigrationSummary {

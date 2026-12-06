@@ -1,3 +1,76 @@
 :host {
   display: block;
 }
+.migration-backoffice {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+}
+header h1 {
+  margin: 0 0 6px;
+}
+header p {
+  color: var(--mat-sys-on-surface-variant);
+}
+.toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 20px 0;
+}
+.toolbar label {
+  display: grid;
+  gap: 6px;
+}
+.toolbar select {
+  min-width: 220px;
+  border: 1px solid var(--mat-sys-outline);
+  border-radius: 8px;
+  background: var(--mat-sys-surface);
+  color: inherit;
+  padding: 10px 12px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.error {
+  color: var(--mat-sys-error);
+}
+.migration-details {
+  padding: 16px;
+  background: var(--mat-sys-surface-container-low);
+}
+.migration-details dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin: 0;
+}
+.migration-details dl div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+}
+.migration-details dt {
+  font-weight: 600;
+}
+.migration-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.details-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .migration-details dl {
+    grid-template-columns: 1fr;
+  }
+}

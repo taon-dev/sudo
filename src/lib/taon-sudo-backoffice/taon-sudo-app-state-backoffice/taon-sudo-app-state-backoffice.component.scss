@@ -1,3 +1,50 @@
 :host {
   display: block;
 }
+.app-state-backoffice {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.controls {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+}
+.controls label {
+  display: grid;
+  gap: 6px;
+}
+.controls select {
+  max-width: 320px;
+  border: 1px solid var(--mat-sys-outline);
+  border-radius: 8px;
+  background: var(--mat-sys-surface);
+  color: inherit;
+  padding: 10px 12px;
+}
+.controls dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  margin: 0;
+}
+.controls dl div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+}
+.controls dt {
+  font-weight: 600;
+}
+.controls dd {
+  margin: 0;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.stale {
+  color: var(--mat-sys-error);
+}

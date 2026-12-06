@@ -1,0 +1,34 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-sudo-client-app-state/taon-sudo-client-app-state.component.html:9
+msgid "We are updating the application"
+msgstr ""
+
+#: src/lib/taon-sudo-client-app-state/taon-sudo-client-app-state.component.html:11
+#: src/lib/taon-sudo-client-app-state/taon-sudo-client-app-state.component.html:13
+msgid "A new version is being prepared. The application will be available again shortly."
+msgstr ""
+
+#: src/lib/taon-sudo-client-app-state/taon-sudo-client-app-state.component.html:20
+msgid "Update progress"
+msgstr ""
+
+#: src/lib/taon-sudo-client-app-state/taon-sudo-client-app-state.component.html:31
+msgid "Estimated resume"
+msgstr ""
+
+#: src/lib/taon-sudo-client-app-state/taon-sudo-client-app-state.component.html:39
+msgid "Connection lost. Retrying…"
+msgstr ""
+
+#: src/lib/taon-sudo-client-app-state/taon-sudo-client-app-state.component.html:41
+msgid "Powered by Taon"
+msgstr ""
+
+#: src/lib/taon-sudo-client-app-state/taon-sudo-client-app-state.component.html:50
+msgid "Checking application availability"
+msgstr ""

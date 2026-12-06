@@ -1,10 +1,18 @@
 //#region imports
 import { Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { Taon, TaonBaseAngularService, TaonStorageObject } from 'taon/src';
+import {
+  Taon,
+  TaonAppStateModel,
+  TaonBaseAngularService,
+  TaonStorageObject,
+  RemoteMigration,
+  TaonPublicAppState,
+} from 'taon/src';
 
 import { TaonSudoUploadStorageController } from './taon-sudo-upload-storage.controller';
 import { TaonSudoController } from './taon-sudo.controller';
+import { TaonPublicAppStateController } from './taon-public-app-state.controller';
 import { TaonSudoModels } from './taon-sudo.models';
 //#endregion
 
@@ -30,6 +38,9 @@ export interface TaonSudoSqlEntity {
 @Injectable()
 export class TaonSudoApiService extends TaonBaseAngularService {
   private readonly taonSudoController = this.inject(TaonSudoController);
+  private readonly publicAppStateController = this.inject(
+    TaonPublicAppStateController,
+  );
 
   private readonly uploadController = this.inject(
     TaonSudoUploadStorageController,
@@ -37,6 +48,71 @@ export class TaonSudoApiService extends TaonBaseAngularService {
 
   public get crudController(): TaonSudoController {
     return this.taonSudoController;
+  }
+
+  getSudoAppState(contextName: string): Promise<TaonAppStateModel> {
+    return this.taonSudoController
+      .getSudoAppState(contextName)
+      .request()
+      .then(response => response.body.json);
+  }
+
+  getPublicAppState(contextName?: string): Promise<TaonPublicAppState> {
+    return this.publicAppStateController
+      .getPublicAppState(contextName)
+      .request()
+      .then(response => response.body.json);
+  }
+
+  setSudoManualAppState(
+    contextName: string,
+    state: 'running' | 'maintenance',
+  ): Promise<TaonAppStateModel> {
+    return this.taonSudoController
+      .setSudoManualAppState(contextName, state)
+      .request()
+      .then(response => response.body.json);
+  }
+
+  getSudoMigrations(contextName: string): Promise<RemoteMigration[]> {
+    return this.taonSudoController
+      .getSudoMigrations(contextName)
+      .request()
+      .then(response => response.body.json);
+  }
+
+  runSudoPendingMigrations(contextName: string): Promise<TaonAppStateModel> {
+    return this.taonSudoController
+      .runSudoPendingMigrations(contextName)
+      .request()
+      .then(response => response.body.json);
+  }
+
+  runSudoAllMigrations(contextName: string): Promise<TaonAppStateModel> {
+    return this.taonSudoController
+      .runSudoAllMigrations(contextName)
+      .request()
+      .then(response => response.body.json);
+  }
+
+  runSudoMigration(
+    contextName: string,
+    name: string,
+  ): Promise<TaonAppStateModel> {
+    return this.taonSudoController
+      .runSudoMigration(contextName, name)
+      .request()
+      .then(response => response.body.json);
+  }
+
+  revertSudoMigrations(
+    contextName: string,
+    timestamp: number,
+  ): Promise<TaonAppStateModel> {
+    return this.taonSudoController
+      .revertSudoMigrations(contextName, timestamp)
+      .request()
+      .then(response => response.body.json);
   }
 
   //#region methods / get contexts

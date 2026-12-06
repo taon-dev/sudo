@@ -1,4 +1,75 @@
-<router-outlet></router-outlet>
-<p>
-  {{ t.gettext('taon-sudo-app-state-backoffice works!') }}
-</p>
+<main class="app-state-backoffice">
+  <header>
+    <h1>{{ t.gettext('Application state') }}</h1>
+  </header>
+
+  <section class="controls">
+    <label>
+      {{ t.gettext('Context') }}
+      <select
+        [value]="contextName()"
+        (change)="selectContext($event)">
+        @for (context of contexts(); track context) {
+          <option [value]="context">{{ context }}</option>
+        }
+      </select>
+    </label>
+    @if (state(); as current) {
+      <dl>
+        <div>
+          <dt>{{ t.gettext('State') }}</dt>
+          <dd>{{ current.state }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('Regular REST API') }}</dt>
+          <dd>
+            {{
+              current.state === 'running'
+                ? t.gettext('Available')
+                : t.gettext('Blocked')
+            }}
+          </dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('SUDO recovery API') }}</dt>
+          <dd>{{ t.gettext('Available') }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.gettext('Operation owner') }}</dt>
+          <dd>{{ current.operationId || t.gettext('None') }}</dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="!!current.operationId || current.state === 'maintenance'"
+          (click)="setManualState('maintenance')">
+          {{ t.gettext('Enter maintenance') }}
+        </button>
+        <button
+          mat-flat-button
+          type="button"
+          [disabled]="!!current.operationId || current.state === 'running'"
+          (click)="setManualState('running')">
+          {{ t.gettext('Resume application') }}
+        </button>
+      </div>
+    }
+  </section>
+
+  @if (stale()) {
+    <p
+      class="stale"
+      role="alert">
+      {{ t.gettext('Connection lost - showing stale application state.') }}
+    </p>
+  }
+
+  @if (state(); as current) {
+    <taon-sudo-super-user-app-state
+      [state]="current"></taon-sudo-super-user-app-state>
+  }
+
+  <router-outlet></router-outlet>
+</main>

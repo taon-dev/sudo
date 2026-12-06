@@ -5,6 +5,7 @@ import { TaonBaseAngularService } from 'taon/src';
 import { TaonSudoRawMigrationController } from '../../taon-sudo/taon-sudo-raw-migration.controller';
 import {
   TaonSudoRawMigrationCompatibilityReport,
+  TaonSudoRawMigrationCreateOptions,
   TaonSudoRawMigrationJob,
   TaonSudoRawMigrationPlanValidation,
   TaonSudoRawMigrationRestorePlan,
@@ -32,9 +33,10 @@ export class TaonSudoRawMigrationsBackofficeApiService extends TaonBaseAngularSe
   createSnapshot(
     contextName: string,
     name: string,
+    options?: TaonSudoRawMigrationCreateOptions,
   ): Promise<TaonSudoRawMigrationJob> {
     return this.json(
-      this.controller.createRawMigrationSnapshot(contextName, name),
+      this.controller.createRawMigrationSnapshot(contextName, name, options),
     );
   }
 

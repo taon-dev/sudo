@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Language: pl-PL\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:3
+msgid "Database migrations"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:5
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:6
+msgid "Inspect, execute and revert registered database migrations."
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:13
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:81
+msgid "Context"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:30
+msgid "Run pending migrations"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:38
+msgid "Run all migrations"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:45
+msgid "Refresh"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:46
+msgid "↻"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:73
+msgid "Full name"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:77
+msgid "Timestamp"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:85
+msgid "Applied date"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:89
+msgid "Status"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:93
+msgid "UP SQL"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:95
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:101
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:102
+msgid "Available"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:95
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:101
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:102
+msgid "Unavailable"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:99
+msgid "DOWN SQL"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:113
+msgid "Preview UP SQL"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:120
+msgid "Preview DOWN SQL"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:127
+msgid "Run migration UP"
+msgstr ""
+
+#: src/lib/taon-sudo-backoffice/taon-sudo-migrations-backoffice/taon-sudo-migrations-backoffice.component.html:134
+msgid "Revert to this timestamp"
+msgstr ""

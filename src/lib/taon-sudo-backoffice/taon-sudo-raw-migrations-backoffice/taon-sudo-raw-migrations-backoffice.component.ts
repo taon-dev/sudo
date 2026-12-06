@@ -10,6 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
@@ -34,6 +35,7 @@ import { Taon } from 'taon/src';
 
 import {
   TaonSudoRawMigrationJob,
+  TaonSudoRawMigrationCreateOptions,
   TaonSudoRawMigrationRestorePlan,
   TaonSudoRawMigrationSummary,
 } from '../../taon-sudo/taon-sudo-raw-migration.models';
@@ -43,6 +45,7 @@ import {
   TaonSudoRawMigrationRestoreEditorData,
 } from './taon-sudo-raw-migration-restore-editor.component';
 import { TaonSudoRawMigrationsBackofficeApiService } from './taon-sudo-raw-migrations-backoffice.api.service';
+import { TaonSudoApiService } from '../../taon-sudo/taon-sudo.api.service';
 //#endregion
 
 const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
@@ -171,9 +174,11 @@ class RawMigrationRestoreSuccessDialogComponent {
     MatInputModule,
     MatProgressBarModule,
     MatSelectModule,
+    MatCheckboxModule,
   ],
   providers: [
     TaonSudoRawMigrationsBackofficeApiService,
+    TaonSudoApiService,
     TaonSessionApiService,
     TaonSessionConfigService,
     TaonSessionStateService,
@@ -191,6 +196,7 @@ export class TaonSudoRawMigrationsBackofficeComponent
   t = t.for(this);
 
   private readonly api = inject(TaonSudoRawMigrationsBackofficeApiService);
+  private readonly sudoApi = inject(TaonSudoApiService);
 
   private readonly dialog = inject(MatDialog);
 
@@ -215,6 +221,11 @@ export class TaonSudoRawMigrationsBackofficeComponent
   readonly createContext = signal('');
 
   readonly snapshotName = signal('');
+
+  readonly availableTables = signal<string[]>([]);
+  readonly availableBuckets = signal<string[]>([]);
+  readonly selectedTables = signal<string[]>([]);
+  readonly selectedBuckets = signal<string[]>([]);
 
   readonly errorMessage = signal('');
 
@@ -311,9 +322,25 @@ export class TaonSudoRawMigrationsBackofficeComponent
   //#endregion
 
   //#region methods / open create dialog
-  openCreateDialog(): void {
+  async openCreateDialog(): Promise<void> {
     this.createContext.set(this.selectedContext());
     this.snapshotName.set('');
+    this.selectedTables.set([]);
+    this.selectedBuckets.set([]);
+    try {
+      const entities = await this.sudoApi.getSqlEntities(this.createContext());
+      this.availableTables.set(
+        entities
+          .map(entity => entity.tableName)
+          .filter(Boolean)
+          .sort(),
+      );
+      this.availableBuckets.set(
+        await this.sudoApi.getStorageControllers(this.createContext()),
+      );
+    } catch (error) {
+      this.showError(error);
+    }
     this.createDialogOpen.set(true);
   }
   //#endregion
@@ -321,6 +348,32 @@ export class TaonSudoRawMigrationsBackofficeComponent
   //#region methods / close create dialog
   closeCreateDialog(): void {
     this.createDialogOpen.set(false);
+  }
+
+  toggleTable(tableName: string, checked: boolean): void {
+    this.selectedTables.set(
+      checked
+        ? [...new Set([...this.selectedTables(), tableName])]
+        : this.selectedTables().filter(name => name !== tableName),
+    );
+  }
+
+  toggleBucket(bucketName: string, checked: boolean): void {
+    this.selectedBuckets.set(
+      checked
+        ? [...new Set([...this.selectedBuckets(), bucketName])]
+        : this.selectedBuckets().filter(name => name !== bucketName),
+    );
+  }
+
+  selectAllResources(): void {
+    this.selectedTables.set([...this.availableTables()]);
+    this.selectedBuckets.set([...this.availableBuckets()]);
+  }
+
+  deselectAllResources(): void {
+    this.selectedTables.set([]);
+    this.selectedBuckets.set([]);
   }
   //#endregion
 
@@ -350,12 +403,19 @@ export class TaonSudoRawMigrationsBackofficeComponent
     if (!context || !name) {
       return;
     }
+    const options: TaonSudoRawMigrationCreateOptions = {
+      includedTables: [...this.selectedTables()],
+      includedBuckets: [...this.selectedBuckets()],
+    };
+    if (!options.includedTables?.length && !options.includedBuckets?.length) {
+      return;
+    }
     this.selectedContext.set(context);
     this.createDialogOpen.set(false);
     await this.runRequest(
       this.t.gettext('Creating raw migration snapshot'),
       async () => {
-        const job = await this.api.createSnapshot(context, name);
+        const job = await this.api.createSnapshot(context, name, options);
         await this.followJob(job);
       },
     );

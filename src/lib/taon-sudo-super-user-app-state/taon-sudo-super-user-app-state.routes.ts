@@ -7,7 +7,9 @@ export const TaonSudoSuperUserAppStateRoutes: Routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./taon-sudo-super-user-app-state.component').then(m => m.TaonSudoSuperUserAppStateComponent),
+      import('./taon-sudo-super-user-app-state.component').then(
+        m => m.TaonSudoSuperUserAppStateComponent,
+      ),
 
     children: [
       // adminLazyRoute({

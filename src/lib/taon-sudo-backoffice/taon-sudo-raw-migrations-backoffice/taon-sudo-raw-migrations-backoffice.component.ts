@@ -39,13 +39,13 @@ import {
   TaonSudoRawMigrationRestorePlan,
   TaonSudoRawMigrationSummary,
 } from '../../taon-sudo/taon-sudo-raw-migration.models';
+import { TaonSudoApiService } from '../../taon-sudo/taon-sudo.api.service';
 
 import {
   TaonSudoRawMigrationRestoreEditorComponent,
   TaonSudoRawMigrationRestoreEditorData,
 } from './taon-sudo-raw-migration-restore-editor.component';
 import { TaonSudoRawMigrationsBackofficeApiService } from './taon-sudo-raw-migrations-backoffice.api.service';
-import { TaonSudoApiService } from '../../taon-sudo/taon-sudo.api.service';
 //#endregion
 
 const t = Translation.for(Taon.__FILE_RELATIVE_PATH, Taon.LANG_IMPORT_MAP);
@@ -196,6 +196,7 @@ export class TaonSudoRawMigrationsBackofficeComponent
   t = t.for(this);
 
   private readonly api = inject(TaonSudoRawMigrationsBackofficeApiService);
+
   private readonly sudoApi = inject(TaonSudoApiService);
 
   private readonly dialog = inject(MatDialog);
@@ -223,8 +224,11 @@ export class TaonSudoRawMigrationsBackofficeComponent
   readonly snapshotName = signal('');
 
   readonly availableTables = signal<string[]>([]);
+
   readonly availableBuckets = signal<string[]>([]);
+
   readonly selectedTables = signal<string[]>([]);
+
   readonly selectedBuckets = signal<string[]>([]);
 
   readonly errorMessage = signal('');

@@ -52,6 +52,10 @@
 
   <!-- #region busy status -->
   @if (busy()) {
+    <mat-progress-bar
+      mode="indeterminate"
+      class="w-full"></mat-progress-bar>
+
     <p
       class="status"
       role="status">
